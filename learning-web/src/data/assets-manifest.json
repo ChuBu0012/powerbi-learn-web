@@ -1,0 +1,579 @@
+{
+  "10": [
+    {
+      "id": "10-ColumnExtractExample.txt",
+      "week": "10",
+      "name": "ColumnExtractExample.txt",
+      "relPath": "ColumnExtractExample.txt",
+      "ext": "TXT",
+      "sizeBytes": 135,
+      "url": "/downloads/10/ColumnExtractExample.txt"
+    },
+    {
+      "id": "10-JSON.xlsx",
+      "week": "10",
+      "name": "JSON.xlsx",
+      "relPath": "JSON.xlsx",
+      "ext": "XLSX",
+      "sizeBytes": 14430,
+      "url": "/downloads/10/JSON.xlsx"
+    },
+    {
+      "id": "10-PivotFinance.xlsx",
+      "week": "10",
+      "name": "PivotFinance.xlsx",
+      "relPath": "PivotFinance.xlsx",
+      "ext": "XLSX",
+      "sizeBytes": 45252,
+      "url": "/downloads/10/PivotFinance.xlsx"
+    },
+    {
+      "id": "10-Transform.pdf",
+      "week": "10",
+      "name": "Transform.pdf",
+      "relPath": "Transform.pdf",
+      "ext": "PDF",
+      "sizeBytes": 584524,
+      "url": "/downloads/10/Transform.pdf"
+    }
+  ],
+  "11": [
+    {
+      "id": "11-PracticeStduentdataset/Power BI Practice Student.pdf",
+      "week": "11",
+      "name": "Power BI Practice Student.pdf",
+      "relPath": "PracticeStduentdataset/Power BI Practice Student.pdf",
+      "ext": "PDF",
+      "sizeBytes": 35200,
+      "url": "/downloads/11/PracticeStduentdataset/Power%20BI%20Practice%20Student.pdf"
+    },
+    {
+      "id": "11-PracticeStduentdataset/Student_Academic_Data.xlsx",
+      "week": "11",
+      "name": "Student_Academic_Data.xlsx",
+      "relPath": "PracticeStduentdataset/Student_Academic_Data.xlsx",
+      "ext": "XLSX",
+      "sizeBytes": 24618,
+      "url": "/downloads/11/PracticeStduentdataset/Student_Academic_Data.xlsx"
+    },
+    {
+      "id": "11-PracticeStduentdataset/Student.pbix",
+      "week": "11",
+      "name": "Student.pbix",
+      "relPath": "PracticeStduentdataset/Student.pbix",
+      "ext": "PBIX",
+      "sizeBytes": 52831,
+      "url": "/downloads/11/PracticeStduentdataset/Student.pbix"
+    },
+    {
+      "id": "11-PracticeTransform/Inventory_Archive.xlsx",
+      "week": "11",
+      "name": "Inventory_Archive.xlsx",
+      "relPath": "PracticeTransform/Inventory_Archive.xlsx",
+      "ext": "XLSX",
+      "sizeBytes": 17639,
+      "url": "/downloads/11/PracticeTransform/Inventory_Archive.xlsx"
+    },
+    {
+      "id": "11-PracticeTransform/Inventory_Management_Practice.xlsx",
+      "week": "11",
+      "name": "Inventory_Management_Practice.xlsx",
+      "relPath": "PracticeTransform/Inventory_Management_Practice.xlsx",
+      "ext": "XLSX",
+      "sizeBytes": 21735,
+      "url": "/downloads/11/PracticeTransform/Inventory_Management_Practice.xlsx"
+    },
+    {
+      "id": "11-PracticeTransform/PowerQuery_Inventory_Practice_v2.pdf",
+      "week": "11",
+      "name": "PowerQuery_Inventory_Practice_v2.pdf",
+      "relPath": "PracticeTransform/PowerQuery_Inventory_Practice_v2.pdf",
+      "ext": "PDF",
+      "sizeBytes": 91008,
+      "url": "/downloads/11/PracticeTransform/PowerQuery_Inventory_Practice_v2.pdf"
+    },
+    {
+      "id": "11-PracticeTransform/Supplier_Info.csv",
+      "week": "11",
+      "name": "Supplier_Info.csv",
+      "relPath": "PracticeTransform/Supplier_Info.csv",
+      "ext": "CSV",
+      "sizeBytes": 550,
+      "url": "/downloads/11/PracticeTransform/Supplier_Info.csv"
+    },
+    {
+      "id": "11-ScholarshipApplicationReport (1).pdf",
+      "week": "11",
+      "name": "ScholarshipApplicationReport (1).pdf",
+      "relPath": "ScholarshipApplicationReport (1).pdf",
+      "ext": "PDF",
+      "sizeBytes": 46031,
+      "url": "/downloads/11/ScholarshipApplicationReport%20(1).pdf"
+    },
+    {
+      "id": "11-ScholarshipApplicationReport.pdf",
+      "week": "11",
+      "name": "ScholarshipApplicationReport.pdf",
+      "relPath": "ScholarshipApplicationReport.pdf",
+      "ext": "PDF",
+      "sizeBytes": 43765,
+      "url": "/downloads/11/ScholarshipApplicationReport.pdf"
+    },
+    {
+      "id": "11-เฉลยแบบฝึกหัด/InClassUnpivotEx_SF.pbix",
+      "week": "11",
+      "name": "InClassUnpivotEx_SF.pbix",
+      "relPath": "เฉลยแบบฝึกหัด/InClassUnpivotEx_SF.pbix",
+      "ext": "PBIX",
+      "sizeBytes": 30585,
+      "url": "/downloads/11/%E0%B9%80%E0%B8%89%E0%B8%A5%E0%B8%A2%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B8%9D%E0%B8%B6%E0%B8%81%E0%B8%AB%E0%B8%B1%E0%B8%94/InClassUnpivotEx_SF.pbix"
+    }
+  ],
+  "13": [
+    {
+      "id": "13-DAX1.pdf",
+      "week": "13",
+      "name": "DAX1.pdf",
+      "relPath": "DAX1.pdf",
+      "ext": "PDF",
+      "sizeBytes": 215834,
+      "url": "/downloads/13/DAX1.pdf"
+    },
+    {
+      "id": "13-PowerBI_Implicit_vs_Explicit_Demo.xlsx",
+      "week": "13",
+      "name": "PowerBI_Implicit_vs_Explicit_Demo.xlsx",
+      "relPath": "PowerBI_Implicit_vs_Explicit_Demo.xlsx",
+      "ext": "XLSX",
+      "sizeBytes": 28063,
+      "url": "/downloads/13/PowerBI_Implicit_vs_Explicit_Demo.xlsx"
+    },
+    {
+      "id": "13-Screenshot 2568-11-05 at 11.39.49.png",
+      "week": "13",
+      "name": "Screenshot 2568-11-05 at 11.39.49.png",
+      "relPath": "Screenshot 2568-11-05 at 11.39.49.png",
+      "ext": "PNG",
+      "sizeBytes": 304173,
+      "url": "/downloads/13/Screenshot%202568-11-05%20at%2011.39.49.png"
+    },
+    {
+      "id": "13-Screenshot 2568-11-05 at 12.04.23.png",
+      "week": "13",
+      "name": "Screenshot 2568-11-05 at 12.04.23.png",
+      "relPath": "Screenshot 2568-11-05 at 12.04.23.png",
+      "ext": "PNG",
+      "sizeBytes": 233599,
+      "url": "/downloads/13/Screenshot%202568-11-05%20at%2012.04.23.png"
+    }
+  ],
+  "14": [
+    {
+      "id": "14-DAX1_20251112New.pdf",
+      "week": "14",
+      "name": "DAX1_20251112New.pdf",
+      "relPath": "DAX1_20251112New.pdf",
+      "ext": "PDF",
+      "sizeBytes": 328490,
+      "url": "/downloads/14/DAX1_20251112New.pdf"
+    },
+    {
+      "id": "14-Different.pbix",
+      "week": "14",
+      "name": "Different.pbix",
+      "relPath": "Different.pbix",
+      "ext": "PBIX",
+      "sizeBytes": 75509,
+      "url": "/downloads/14/Different.pbix"
+    },
+    {
+      "id": "14-Practice/InClassDAXExercise.docx",
+      "week": "14",
+      "name": "InClassDAXExercise.docx",
+      "relPath": "Practice/InClassDAXExercise.docx",
+      "ext": "DOCX",
+      "sizeBytes": 31333,
+      "url": "/downloads/14/Practice/InClassDAXExercise.docx"
+    },
+    {
+      "id": "14-Practice/Model_Practice_Logical_DAX.xlsx",
+      "week": "14",
+      "name": "Model_Practice_Logical_DAX.xlsx",
+      "relPath": "Practice/Model_Practice_Logical_DAX.xlsx",
+      "ext": "XLSX",
+      "sizeBytes": 59680,
+      "url": "/downloads/14/Practice/Model_Practice_Logical_DAX.xlsx"
+    }
+  ],
+  "15": [
+    {
+      "id": "15-ABSSignPractice/CalculateSignABS.xlsx",
+      "week": "15",
+      "name": "CalculateSignABS.xlsx",
+      "relPath": "ABSSignPractice/CalculateSignABS.xlsx",
+      "ext": "XLSX",
+      "sizeBytes": 16400,
+      "url": "/downloads/15/ABSSignPractice/CalculateSignABS.xlsx"
+    },
+    {
+      "id": "15-ABSSignPractice/CalculateSignABSPractice_AnsSF.pdf",
+      "week": "15",
+      "name": "CalculateSignABSPractice_AnsSF.pdf",
+      "relPath": "ABSSignPractice/CalculateSignABSPractice_AnsSF.pdf",
+      "ext": "PDF",
+      "sizeBytes": 70592,
+      "url": "/downloads/15/ABSSignPractice/CalculateSignABSPractice_AnsSF.pdf"
+    },
+    {
+      "id": "15-ABSSignPractice/CalculateSignABSPractice.pdf",
+      "week": "15",
+      "name": "CalculateSignABSPractice.pdf",
+      "relPath": "ABSSignPractice/CalculateSignABSPractice.pdf",
+      "ext": "PDF",
+      "sizeBytes": 31713,
+      "url": "/downloads/15/ABSSignPractice/CalculateSignABSPractice.pdf"
+    },
+    {
+      "id": "15-DAX20251119.pdf",
+      "week": "15",
+      "name": "DAX20251119.pdf",
+      "relPath": "DAX20251119.pdf",
+      "ext": "PDF",
+      "sizeBytes": 457198,
+      "url": "/downloads/15/DAX20251119.pdf"
+    },
+    {
+      "id": "15-GroupProject_December 8, 2025/Project II.pdf",
+      "week": "15",
+      "name": "Project II.pdf",
+      "relPath": "GroupProject_December 8, 2025/Project II.pdf",
+      "ext": "PDF",
+      "sizeBytes": 31308,
+      "url": "/downloads/15/GroupProject_December%208%2C%202025/Project%20II.pdf"
+    },
+    {
+      "id": "15-TextFunction/Text_Functions_Demo.xlsx",
+      "week": "15",
+      "name": "Text_Functions_Demo.xlsx",
+      "relPath": "TextFunction/Text_Functions_Demo.xlsx",
+      "ext": "XLSX",
+      "sizeBytes": 16083,
+      "url": "/downloads/15/TextFunction/Text_Functions_Demo.xlsx"
+    },
+    {
+      "id": "15-TextFunction/textfunction.pbix",
+      "week": "15",
+      "name": "textfunction.pbix",
+      "relPath": "TextFunction/textfunction.pbix",
+      "ext": "PBIX",
+      "sizeBytes": 96147,
+      "url": "/downloads/15/TextFunction/textfunction.pbix"
+    },
+    {
+      "id": "15-TimeIntelligence/Time_Intelligence_Practice.xlsx",
+      "week": "15",
+      "name": "Time_Intelligence_Practice.xlsx",
+      "relPath": "TimeIntelligence/Time_Intelligence_Practice.xlsx",
+      "ext": "XLSX",
+      "sizeBytes": 163793,
+      "url": "/downloads/15/TimeIntelligence/Time_Intelligence_Practice.xlsx"
+    },
+    {
+      "id": "15-TimeIntelligence/time.pbix",
+      "week": "15",
+      "name": "time.pbix",
+      "relPath": "TimeIntelligence/time.pbix",
+      "ext": "PBIX",
+      "sizeBytes": 148969,
+      "url": "/downloads/15/TimeIntelligence/time.pbix"
+    }
+  ],
+  "16": [
+    {
+      "id": "16-HR_Performance.xlsx",
+      "week": "16",
+      "name": "HR_Performance.xlsx",
+      "relPath": "HR_Performance.xlsx",
+      "ext": "XLSX",
+      "sizeBytes": 18352,
+      "url": "/downloads/16/HR_Performance.xlsx"
+    },
+    {
+      "id": "16-OverallPractice_Ans.pdf",
+      "week": "16",
+      "name": "OverallPractice_Ans.pdf",
+      "relPath": "OverallPractice_Ans.pdf",
+      "ext": "PDF",
+      "sizeBytes": 107127,
+      "url": "/downloads/16/OverallPractice_Ans.pdf"
+    },
+    {
+      "id": "16-OverallPractice4Student.docx",
+      "week": "16",
+      "name": "OverallPractice4Student.docx",
+      "relPath": "OverallPractice4Student.docx",
+      "ext": "DOCX",
+      "sizeBytes": 30801,
+      "url": "/downloads/16/OverallPractice4Student.docx"
+    },
+    {
+      "id": "16-SalesModel.xlsx",
+      "week": "16",
+      "name": "SalesModel.xlsx",
+      "relPath": "SalesModel.xlsx",
+      "ext": "XLSX",
+      "sizeBytes": 170885,
+      "url": "/downloads/16/SalesModel.xlsx"
+    }
+  ],
+  "01": [
+    {
+      "id": "01-BIDWDataAnalyticsBSc.pdf",
+      "week": "01",
+      "name": "BIDWDataAnalyticsBSc.pdf",
+      "relPath": "BIDWDataAnalyticsBSc.pdf",
+      "ext": "PDF",
+      "sizeBytes": 9641734,
+      "url": "/downloads/01/BIDWDataAnalyticsBSc.pdf"
+    },
+    {
+      "id": "01-ColdChainAnalyticsMagpieSensing-Whitepaper-Final.pdf",
+      "week": "01",
+      "name": "ColdChainAnalyticsMagpieSensing-Whitepaper-Final.pdf",
+      "relPath": "ColdChainAnalyticsMagpieSensing-Whitepaper-Final.pdf",
+      "ext": "PDF",
+      "sizeBytes": 4412266,
+      "url": "/downloads/01/ColdChainAnalyticsMagpieSensing-Whitepaper-Final.pdf"
+    },
+    {
+      "id": "01-HW1StarSchema.pdf",
+      "week": "01",
+      "name": "HW1StarSchema.pdf",
+      "relPath": "HW1StarSchema.pdf",
+      "ext": "PDF",
+      "sizeBytes": 546825,
+      "url": "/downloads/01/HW1StarSchema.pdf"
+    }
+  ],
+  "02": [
+    {
+      "id": "02-02 Financial Sample 4 Student.xlsx",
+      "week": "02",
+      "name": "02 Financial Sample 4 Student.xlsx",
+      "relPath": "02 Financial Sample 4 Student.xlsx",
+      "ext": "XLSX",
+      "sizeBytes": 83164,
+      "url": "/downloads/02/02%20Financial%20Sample%204%20Student.xlsx"
+    }
+  ],
+  "03": [
+    {
+      "id": "03-Practice Activity 1.pdf",
+      "week": "03",
+      "name": "Practice Activity 1.pdf",
+      "relPath": "Practice Activity 1.pdf",
+      "ext": "PDF",
+      "sizeBytes": 85984,
+      "url": "/downloads/03/Practice%20Activity%201.pdf"
+    },
+    {
+      "id": "03-สรุปบทเรียนDVBSc_1_2025ครั้งที่1.pdf",
+      "week": "03",
+      "name": "สรุปบทเรียนDVBSc_1_2025ครั้งที่1.pdf",
+      "relPath": "สรุปบทเรียนDVBSc_1_2025ครั้งที่1.pdf",
+      "ext": "PDF",
+      "sizeBytes": 184263,
+      "url": "/downloads/03/%E0%B8%AA%E0%B8%A3%E0%B8%B8%E0%B8%9B%E0%B8%9A%E0%B8%97%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99DVBSc_1_2025%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B9%89%E0%B8%87%E0%B8%97%E0%B8%B5%E0%B9%881.pdf"
+    }
+  ],
+  "04": [
+    {
+      "id": "04-สรุปบทเรียนDVBSc_1_2025Report.pdf",
+      "week": "04",
+      "name": "สรุปบทเรียนDVBSc_1_2025Report.pdf",
+      "relPath": "สรุปบทเรียนDVBSc_1_2025Report.pdf",
+      "ext": "PDF",
+      "sizeBytes": 302160,
+      "url": "/downloads/04/%E0%B8%AA%E0%B8%A3%E0%B8%B8%E0%B8%9B%E0%B8%9A%E0%B8%97%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99DVBSc_1_2025Report.pdf"
+    }
+  ],
+  "05": [
+    {
+      "id": "05-accidentaldata-54-63.xlsx",
+      "week": "05",
+      "name": "accidentaldata-54-63.xlsx",
+      "relPath": "accidentaldata-54-63.xlsx",
+      "ext": "XLSX",
+      "sizeBytes": 6351367,
+      "url": "/downloads/05/accidentaldata-54-63.xlsx"
+    },
+    {
+      "id": "05-Olympic Athletes.xlsx",
+      "week": "05",
+      "name": "Olympic Athletes.xlsx",
+      "relPath": "Olympic Athletes.xlsx",
+      "ext": "XLSX",
+      "sizeBytes": 498093,
+      "url": "/downloads/05/Olympic%20Athletes.xlsx"
+    },
+    {
+      "id": "05-Practice Activity 2.pdf",
+      "week": "05",
+      "name": "Practice Activity 2.pdf",
+      "relPath": "Practice Activity 2.pdf",
+      "ext": "PDF",
+      "sizeBytes": 46446,
+      "url": "/downloads/05/Practice%20Activity%202.pdf"
+    },
+    {
+      "id": "05-Practice Activity Number 3.pdf",
+      "week": "05",
+      "name": "Practice Activity Number 3.pdf",
+      "relPath": "Practice Activity Number 3.pdf",
+      "ext": "PDF",
+      "sizeBytes": 32500,
+      "url": "/downloads/05/Practice%20Activity%20Number%203.pdf"
+    },
+    {
+      "id": "05-Practice Activity Number 4.pdf",
+      "week": "05",
+      "name": "Practice Activity Number 4.pdf",
+      "relPath": "Practice Activity Number 4.pdf",
+      "ext": "PDF",
+      "sizeBytes": 33152,
+      "url": "/downloads/05/Practice%20Activity%20Number%204.pdf"
+    }
+  ],
+  "07": [
+    {
+      "id": "07-Netflix.xlsx",
+      "week": "07",
+      "name": "Netflix.xlsx",
+      "relPath": "Netflix.xlsx",
+      "ext": "XLSX",
+      "sizeBytes": 1373798,
+      "url": "/downloads/07/Netflix.xlsx"
+    }
+  ],
+  "08": [
+    {
+      "id": "08-Append/group-a.json",
+      "week": "08",
+      "name": "group-a.json",
+      "relPath": "Append/group-a.json",
+      "ext": "JSON",
+      "sizeBytes": 1326,
+      "url": "/downloads/08/Append/group-a.json"
+    },
+    {
+      "id": "08-Append/group-b.json",
+      "week": "08",
+      "name": "group-b.json",
+      "relPath": "Append/group-b.json",
+      "ext": "JSON",
+      "sizeBytes": 1325,
+      "url": "/downloads/08/Append/group-b.json"
+    },
+    {
+      "id": "08-Append/group-c.json",
+      "week": "08",
+      "name": "group-c.json",
+      "relPath": "Append/group-c.json",
+      "ext": "JSON",
+      "sizeBytes": 1347,
+      "url": "/downloads/08/Append/group-c.json"
+    },
+    {
+      "id": "08-Exercise/Dataset/Product_Info.xlsx",
+      "week": "08",
+      "name": "Product_Info.xlsx",
+      "relPath": "Exercise/Dataset/Product_Info.xlsx",
+      "ext": "XLSX",
+      "sizeBytes": 17984,
+      "url": "/downloads/08/Exercise/Dataset/Product_Info.xlsx"
+    },
+    {
+      "id": "08-Exercise/Dataset/Sales_Raw_2023.xlsx",
+      "week": "08",
+      "name": "Sales_Raw_2023.xlsx",
+      "relPath": "Exercise/Dataset/Sales_Raw_2023.xlsx",
+      "ext": "XLSX",
+      "sizeBytes": 21890,
+      "url": "/downloads/08/Exercise/Dataset/Sales_Raw_2023.xlsx"
+    },
+    {
+      "id": "08-Exercise/Dataset/Sales_Raw_2024.xlsx",
+      "week": "08",
+      "name": "Sales_Raw_2024.xlsx",
+      "relPath": "Exercise/Dataset/Sales_Raw_2024.xlsx",
+      "ext": "XLSX",
+      "sizeBytes": 23561,
+      "url": "/downloads/08/Exercise/Dataset/Sales_Raw_2024.xlsx"
+    },
+    {
+      "id": "08-Exercise/TransformEx1.pdf",
+      "week": "08",
+      "name": "TransformEx1.pdf",
+      "relPath": "Exercise/TransformEx1.pdf",
+      "ext": "PDF",
+      "sizeBytes": 95815,
+      "url": "/downloads/08/Exercise/TransformEx1.pdf"
+    },
+    {
+      "id": "08-Transform.pdf",
+      "week": "08",
+      "name": "Transform.pdf",
+      "relPath": "Transform.pdf",
+      "ext": "PDF",
+      "sizeBytes": 88229,
+      "url": "/downloads/08/Transform.pdf"
+    }
+  ],
+  "09": [
+    {
+      "id": "09-IMDB Top 250 MoviesUnPivot.csv",
+      "week": "09",
+      "name": "IMDB Top 250 MoviesUnPivot.csv",
+      "relPath": "IMDB Top 250 MoviesUnPivot.csv",
+      "ext": "CSV",
+      "sizeBytes": 4430,
+      "url": "/downloads/09/IMDB%20Top%20250%20MoviesUnPivot.csv"
+    },
+    {
+      "id": "09-InclassExerciseUnPivot.pdf",
+      "week": "09",
+      "name": "InclassExerciseUnPivot.pdf",
+      "relPath": "InclassExerciseUnPivot.pdf",
+      "ext": "PDF",
+      "sizeBytes": 92687,
+      "url": "/downloads/09/InclassExerciseUnPivot.pdf"
+    },
+    {
+      "id": "09-InclassUnpivotExercise.xlsx",
+      "week": "09",
+      "name": "InclassUnpivotExercise.xlsx",
+      "relPath": "InclassUnpivotExercise.xlsx",
+      "ext": "XLSX",
+      "sizeBytes": 17049,
+      "url": "/downloads/09/InclassUnpivotExercise.xlsx"
+    },
+    {
+      "id": "09-Transform.pdf",
+      "week": "09",
+      "name": "Transform.pdf",
+      "relPath": "Transform.pdf",
+      "ext": "PDF",
+      "sizeBytes": 305878,
+      "url": "/downloads/09/Transform.pdf"
+    },
+    {
+      "id": "09-UnpivotExercise1.xlsx",
+      "week": "09",
+      "name": "UnpivotExercise1.xlsx",
+      "relPath": "UnpivotExercise1.xlsx",
+      "ext": "XLSX",
+      "sizeBytes": 16319,
+      "url": "/downloads/09/UnpivotExercise1.xlsx"
+    }
+  ]
+}

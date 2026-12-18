@@ -1,0 +1,9 @@
+# OS & Editor
+.DS_Store
+*.log
+
+# Node & Build outputs
+node_modules/
+learning-web/node_modules/
+learning-web/dist/
+learning-web/.vite/

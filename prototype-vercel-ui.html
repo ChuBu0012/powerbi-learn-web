@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROTOTYPE — Power BI Re-Learning (Vercel Design System)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================
+       Vercel DESIGN.md Tokens (/designs/vercel/DESIGN.md)
+       ========================================================= */
+    :root {
+      --bg: #000000;
+      --surface: #0A0A0A;
+      --surface-raised: #111111;
+      --fg: #FFFFFF;
+      --body: #EDEDED;
+      --gray: #666666;
+      --muted: #888888;
+      --border: #333333;
+      --accent: #0070F3;
+      --error: #EE0000;
+      --warning: #F5A623;
+
+      --font-sans: 'Geist', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg);
+      color: var(--body);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    code, pre { font-family: var(--font-mono); }
+    h1, h2, h3 { color: var(--fg); margin: 0; letter-spacing: -0.03em; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* Vercel Buttons (radius <= 8px, zero gradients) */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 40px; padding: 0 16px;
+      border-radius: 8px;
+      font-size: 14px; font-weight: 500;
+      transition: background-color 150ms ease, border-color 150ms ease, opacity 150ms ease;
+    }
+    .btn-sm { height: 32px; padding: 0 12px; font-size: 13px; }
+    .btn-primary { background: var(--fg); color: #000000; }
+    .btn-primary:hover { opacity: 0.88; }
+    .btn-secondary { background: transparent; color: var(--fg); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--fg); }
+    .btn-accent { background: var(--accent); color: var(--fg); }
+    .btn-accent:hover { opacity: 0.9; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 2px 8px; border-radius: 4px;
+      font-size: 12px; font-weight: 500;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: var(--surface);
+    }
+    .badge-blue { border-color: color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+    .dot-blue { background: var(--accent); }
+    .dot-red { background: var(--error); }
+    .dot-amber { background: var(--warning); }
+
+    .pill-tab {
+      height: 32px; padding: 0 12px; border-radius: 8px;
+      font-size: 13px; font-weight: 500;
+      border: 1px solid var(--border); color: var(--muted);
+      background: var(--surface);
+    }
+    .pill-tab.active { background: var(--fg); color: #000000; border-color: var(--fg); }
+    .pill-tab:hover:not(.active) { border-color: var(--gray); color: var(--fg); }
+
+    /* Deploy Cards (Black/Surface bg, #333 border, radius 8px) */
+    .v-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .v-subcard {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      transition: border-color 150ms ease;
+    }
+    .v-subcard:hover { border-color: var(--gray); }
+
+    .code-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 13px 15px;
+      font-size: 13.5px; line-height: 1.5;
+      overflow-x: auto;
+    }
+    .fn { color: var(--accent); font-weight: 500; }
+
+    /* Fixed 48px Navigation Bar */
+    .v-nav {
+      position: sticky; top: 0; z-index: 40;
+      height: 48px; width: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .v-nav-inner {
+      max-width: 1140px; height: 100%; margin: 0 auto; padding: 0 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 14px;
+    }
+
+    /* =========================================================
+       VARIANT A: Monochromatic Hero + Bento Grid
+       ========================================================= */
+    .va-wrap { max-width: 1140px; margin: 0 auto; padding: 56px 20px 110px; }
+    .va-hero { text-align: center; max-width: 720px; margin: 0 auto 56px; }
+    .va-hero h1 { font-size: clamp(38px, 5.5vw, 56px); font-weight: 700; line-height: 1.08; margin: 14px 0; }
+    .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+
+    /* =========================================================
+       VARIANT B: 3-Zone Interactive Studio (Rail + Stage + Inspector)
+       ========================================================= */
+    .vb-shell { display: grid; grid-template-columns: 72px 1fr 370px; min-height: 100vh; }
+    .vb-rail {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      padding: 16px 8px;
+    }
+    .rail-btn {
+      width: 48px; height: 48px; border-radius: 8px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 17px; color: var(--muted);
+      border: 1px solid transparent;
+    }
+    .rail-btn span { font-size: 10px; font-weight: 500; margin-top: 2px; }
+    .rail-btn.active { background: var(--fg); color: #000000; }
+    .rail-btn:hover:not(.active) { border-color: var(--border); color: var(--fg); }
+    .vb-stage { padding: 28px 32px 110px; display: flex; flex-direction: column; gap: 16px; }
+    .vb-inspector {
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      padding: 24px 20px 110px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+
+    /* =========================================================
+       VARIANT C: Timeline Story Spine
+       ========================================================= */
+    .vc-spine { max-width: 820px; margin: 0 auto; padding: 48px 20px 120px; }
+    .story-node {
+      position: relative; padding-left: 32px; margin-bottom: 40px;
+      border-left: 1px solid var(--border);
+    }
+    .story-dot {
+      position: absolute; left: -5px; top: 6px;
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* Shared SVG & Table */
+    .viz-svg { width: 100%; height: auto; display: block; }
+    .schema-node { cursor: pointer; }
+    .chart-bar { cursor: pointer; transition: opacity 150ms ease; }
+    .chart-bar:hover { opacity: 0.85; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--bg); border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+    .data-table th, .data-table td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    .data-table th { color: var(--muted); font-size: 12px; font-weight: 500; background: var(--surface); }
+    .data-table tr.hl { background: color-mix(in srgb, var(--accent) 14%, transparent); font-weight: 600; }
+
+    .quiz-opt {
+      display: block; width: 100%; text-align: left;
+      padding: 12px 14px; margin: 8px 0; border-radius: 8px;
+      background: var(--bg); border: 1px solid var(--border); font-size: 14px;
+    }
+    .quiz-opt:hover { border-color: var(--gray); }
+    .quiz-opt.ok { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); font-weight: 600; }
+    .quiz-opt.bad { border-color: var(--error); opacity: 0.6; }
+
+    /* Floating Prototype Switcher */
+    .proto-bar {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      z-index: 9999;
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--surface-raised); color: var(--fg);
+      padding: 8px 14px; border-radius: 9999px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .proto-bar button {
+      color: var(--fg); width: 26px; height: 26px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid var(--border);
+    }
+    .proto-tag {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;
+      background: var(--accent); color: #fff; padding: 2px 8px; border-radius: 4px; font-weight: 600;
+    }
+
+    /* Slide Overlay (radius-lg = 12px) */
+    .slide-overlay {
+      position: fixed; inset: 0; z-index: 9000;
+      background: var(--bg); display: none; flex-direction: column; padding: 32px 48px;
+    }
+    .slide-overlay.open { display: flex; }
+    .slide-stage { flex: 1; max-width: 780px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; justify-content: center; }
+
+    @media (max-width: 920px) {
+      .span-7, .span-5, .span-6 { grid-column: span 12; }
+      .vb-shell { grid-template-columns: 1fr; }
+      .vb-rail { flex-direction: row; justify-content: center; border-right: none; border-bottom: 1px solid var(--border); }
+      .vb-inspector { border-left: none; border-top: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+  <!-- PROTOTYPE: Vercel DESIGN.md tokens applied to the 3-layout architecture -->
+  <div id="app"></div>
+
+  <div id="slideOverlay" class="slide-overlay">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span class="badge badge-blue" id="slideCounter">SLIDE 1 / 3</span>
+      <button class="btn btn-sm btn-secondary" onclick="closeSlide()">✕ Exit Slide Mode (Esc)</button>
+    </div>
+    <div class="slide-stage" id="slideStage"></div>
+    <div style="display:flex;justify-content:center;gap:12px;">
+      <button class="btn btn-sm btn-secondary" onclick="moveSlide(-1)">← Previous</button>
+      <button class="btn btn-sm btn-primary" onclick="moveSlide(1)">Next →</button>
+    </div>
+  </div>
+
+  <div class="proto-bar" role="region" aria-label="Prototype Variant Switcher">
+    <span class="proto-tag">VERCEL UI</span>
+    <button onclick="cycleVariant(-1)" title="Previous (←)">←</button>
+    <span id="protoLabel" style="min-width:215px;text-align:center;font-weight:500;"></span>
+    <button onclick="cycleVariant(1)" title="Next (→)">→</button>
+  </div>
+
+  <script>
+    const FORMULAS = [
+      { id: 'ytd', name: 'TOTALYTD()', code: "01TotalYTD = TOTALYTD([TotalSale], 'Date'[Date])", note: 'บวกสะสมตั้งแต่ต้นปีจนถึงเดือนปัจจุบัน (ต้องใช้ Date Table)' },
+      { id: 'ly', name: 'SAMEPERIODLASTYEAR()', code: "02Sales LY = CALCULATE([TotalSale], SAMEPERIODLASTYEAR('Date'[Date]))", note: 'ดึงยอดขายช่วงเดียวกันของปีก่อนหน้า เพื่อเทียบ YoY' },
+      { id: 'div', name: 'DIVIDE()', code: "03YoY % = DIVIDE([TotalSale] - [02Sales LY], [02Sales LY])", note: 'หารแบบปลอดภัย คืน BLANK() อัตโนมัติถ้าตัวหารเป็น 0' },
+    ];
+
+    const SLIDES = [
+      { badge: 'CONCEPT', title: 'ทำไมต้องมี Date Table?', body: 'ฟังก์ชัน Time Intelligence (TOTALYTD, SAMEPERIODLASTYEAR, DATEADD) จะทำงานไม่ได้หากไม่มี Date Table ที่เชื่อมความสัมพันธ์แบบ 1:* กับ Fact Table' },
+      { badge: 'FORMULA', title: 'TOTALYTD vs DATESYTD', body: 'TOTALYTD() ใช้ง่ายสำหรับยอดสะสมตรงๆ ส่วน DATESYTD() คืนค่าเป็นตาราง จึงมักใช้ร่วมกับ CALCULATE() เมื่อมีเงื่อนไขกรองเพิ่มเติม' },
+      { badge: 'PRACTICE', title: 'คำนวณ Growth อย่างปลอดภัย', body: 'ใช้ DIVIDE([TotalSale] - [Sales LY], [Sales LY]) แทนเครื่องหมาย / เพื่อป้องกัน Error เมื่อตัวหารเป็น 0 หรือ BLANK' }
+    ];
+
+    const VARIANTS = [
+      { key: 'A', name: 'Monochrome Hero + Bento' },
+      { key: 'B', name: '3-Zone Interactive Studio' },
+      { key: 'C', name: 'Timeline Story Spine' },
+    ];
+
+    const state = {
+      variant: new URLSearchParams(window.location.search).get('variant') || 'A',
+      productLinked: true,
+      selectedMonth: null,
+      interactionMode: 'filter',
+      formulaIdx: 0,
+      studioMode: 'chart',
+      quizPicked: null,
+      slideIdx: 0,
+    };
+    if (!['A', 'B', 'C'].includes(state.variant)) state.variant = 'A';
+
+    function setVariant(v) {
+      state.variant = v;
+      const u = new URL(window.location); u.searchParams.set('variant', v);
+      window.history.replaceState({}, '', u); render();
+    }
+    function cycleVariant(dir) {
+      const i = VARIANTS.findIndex(x => x.key === state.variant);
+      setVariant(VARIANTS[(i + dir + VARIANTS.length) % VARIANTS.length].key);
+    }
+
+    function openSlide() { state.slideIdx = 0; document.getElementById('slideOverlay').classList.add('open'); renderSlide(); }
+    function closeSlide() { document.getElementById('slideOverlay').classList.remove('open'); }
+    function moveSlide(d) { state.slideIdx = (state.slideIdx + d + SLIDES.length) % SLIDES.length; renderSlide(); }
+    function renderSlide() {
+      const s = SLIDES[state.slideIdx];
+      document.getElementById('slideCounter').textContent = `${s.badge} · ${state.slideIdx + 1} / ${SLIDES.length}`;
+      document.getElementById('slideStage').innerHTML = `
+        <h2 style="font-size:48px;line-height:1.08;margin-bottom:20px;">${s.title}</h2>
+        <p style="font-size:19px;color:var(--muted);line-height:1.6;">${s.body}</p>
+      `;
+    }
+
+    function renderVercelNav(label) {
+      return `
+        <nav class="v-nav">
+          <div class="v-nav-inner">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <strong style="color:var(--fg);font-weight:700;">▲ PowerBI Re-Learn</strong>
+              <span class="badge">${label}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <button class="btn btn-sm btn-secondary" onclick="alert('⌘K Quick Jump: 01–17 Weeks & DAX')">⌘K Search</button>
+              <button class="btn btn-sm btn-primary" onclick="openSlide()">▶ Slide Mode</button>
+            </div>
+          </div>
+        </nav>
+      `;
+    }
+
+    function renderStarSchemaSVG() {
+      const linked = state.productLinked;
+      return `
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:14px;color:var(--fg);">Star Schema Filter Propagation</strong>
+            <button class="btn btn-sm btn-secondary" onclick="state.productLinked=!state.productLinked;render();">
+              <span class="dot ${linked ? 'dot-blue' : 'dot-red'}"></span>
+              ${linked ? 'DimProduct: 1:*' : 'DimProduct: Off'}
+            </button>
+          </div>
+          <svg class="viz-svg" viewBox="0 0 560 190" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrBlue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#0070F3" /></marker>
+              <marker id="arrGray" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#666666" /></marker>
+            </defs>
+            <line x1="150" y1="48" x2="225" y2="88" stroke="#0070F3" stroke-width="2" marker-end="url(#arrBlue)" />
+            <text x="176" y="58" font-size="11" fill="#0070F3" font-weight="600">1 : *</text>
+            <line x1="150" y1="146" x2="225" y2="112" stroke="${linked ? '#0070F3' : '#666666'}" stroke-width="2" stroke-dasharray="${linked ? 'none' : '5,4'}" marker-end="url(#${linked ? 'arrBlue' : 'arrGray'})" />
+            <text x="170" y="142" font-size="11" fill="${linked ? '#0070F3' : '#666666'}" font-weight="600">${linked ? '1 : *' : 'No Link'}</text>
+            <line x1="365" y1="98" x2="414" y2="98" stroke="#666666" stroke-width="1.5" marker-end="url(#arrGray)" />
+            <g><rect x="20" y="20" width="130" height="54" rx="8" fill="#000000" stroke="#333333" stroke-width="1.5" />
+              <text x="32" y="42" font-size="12" font-weight="600" fill="#FFFFFF">DimDate</text>
+              <text x="32" y="60" font-size="11" fill="#888888">DateKey, YearMonth</text></g>
+            <g class="schema-node" onclick="state.productLinked=!state.productLinked;render();">
+              <rect x="20" y="118" width="130" height="54" rx="8" fill="#000000" stroke="${linked ? '#0070F3' : '#EE0000'}" stroke-width="1.5" />
+              <text x="32" y="140" font-size="12" font-weight="600" fill="#FFFFFF">DimProduct</text>
+              <text x="32" y="158" font-size="11" fill="${linked ? '#888888' : '#EE0000'}">${linked ? 'Click to disconnect' : 'Disconnected'}</text></g>
+            <g><rect x="230" y="66" width="135" height="66" rx="8" fill="#0A0A0A" stroke="#FFFFFF" stroke-width="1.5" />
+              <text x="244" y="88" font-size="12" font-weight="600" fill="#FFFFFF">FactSales</text>
+              <text x="244" y="106" font-size="11" fill="#888888">DateKey, ProductKey</text>
+              <text x="244" y="121" font-size="11" fill="#0070F3">SalesAmount</text></g>
+            <g><rect x="420" y="52" width="125" height="92" rx="8" fill="#000000" stroke="#333333" stroke-width="1" />
+              <text x="432" y="72" font-size="11" font-weight="600" fill="#FFFFFF">Matrix Output</text>
+              <text x="432" y="94" font-size="11" fill="#888888">Laptop: ${linked ? '180,000' : '300,000*'}</text>
+              <text x="432" y="112" font-size="11" fill="#888888">Mouse:  ${linked ? '120,000' : '300,000*'}</text>
+              <text x="432" y="132" font-size="10" fill="${linked ? '#0070F3' : '#F5A623'}">${linked ? '● Filtered' : '▲ Grand Total'}</text></g>
+          </svg>
+        </div>
+      `;
+    }
+
+    function renderComboChartSVG() {
+      const data = [
+        { m: 'Jan', val: 100, ytd: 100, ly: 90 },
+        { m: 'Feb', val: 120, ytd: 220, ly: 100 },
+        { m: 'Mar', val: 80,  ytd: 300, ly: 85 },
+      ];
+      const max = 320;
+      const toY = (v) => 130 - (v / max) * 105;
+      const ytdPts = data.map((d, i) => `${75 + i * 115},${toY(d.ytd)}`).join(' ');
+      return `
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="font-size:14px;color:var(--fg);">Combo Chart: Monthly Sales + YTD + LY</strong>
+            <span style="font-size:12px;color:var(--muted);">คลิกแท่งเดือนเพื่อ Filter</span>
+          </div>
+          <svg class="viz-svg" viewBox="0 0 380 155" xmlns="http://www.w3.org/2000/svg">
+            <line x1="36" y1="130" x2="360" y2="130" stroke="#333333" stroke-width="1" />
+            ${data.map((d, i) => {
+              const x = 56 + i * 115;
+              const y = toY(d.val);
+              const isSel = state.selectedMonth === d.m;
+              const dim = state.selectedMonth && !isSel ? 0.32 : 1;
+              return `
+                <g class="chart-bar" opacity="${dim}" onclick="state.selectedMonth=state.selectedMonth==='${d.m}'?null:'${d.m}';render();">
+                  <rect x="${x}" y="${y}" width="38" height="${130 - y}" rx="4" fill="${isSel ? '#FFFFFF' : '#0070F3'}" />
+                  <rect x="${x - 16}" y="${toY(d.ly)}" width="14" height="${130 - toY(d.ly)}" rx="3" fill="#333333" />
+                  <text x="${x + 19}" y="146" text-anchor="middle" font-size="11" fill="#888888">${d.m}</text>
+                  <text x="${x + 19}" y="${y - 5}" text-anchor="middle" font-size="10" fill="#FFFFFF" font-weight="600">${d.val}k</text>
+                </g>
+              `;
+            }).join('')}
+            <polyline fill="none" stroke="#FFFFFF" stroke-width="2" points="${ytdPts}" />
+            ${data.map((d, i) => `<circle cx="${75 + i * 115}" cy="${toY(d.ytd)}" r="4" fill="#FFFFFF" />`).join('')}
+          </svg>
+          <div style="display:flex;gap:16px;font-size:12px;color:var(--muted);">
+            <span><span style="color:#0070F3;">■</span> TotalSale</span>
+            <span>● 01TotalYTD</span>
+            <span><span style="color:#666666;">■</span> 02Sales LY</span>
+            ${state.selectedMonth ? `<span style="color:#0070F3;font-weight:600;">Active: ${state.selectedMonth}</span>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    /* VARIANT A: Monochrome Hero + Bento */
+    function renderVariantA() {
+      const f = FORMULAS[state.formulaIdx];
+      const cats = [
+        { name: 'Electronics', val: 150, share: 50 },
+        { name: 'Furniture', val: 90, share: 30 },
+        { name: 'Office', val: 60, share: 20 },
+      ];
+      const sel = state.selectedMonth;
+      return `
+        ${renderVercelNav('INT502 / INT520')}
+        <div class="va-wrap">
+          <section class="va-hero">
+            <span class="badge badge-blue"><span class="dot dot-blue"></span> Week 15 · Ready</span>
+            <h1>Build Power BI Mastery.<br/>Fast. Visual. Interactive.</h1>
+            <p style="color:var(--muted);max-width:580px;margin:0 auto 24px;">ทบทวนบทเรียน Power Query, Star Schema และ DAX ทั้ง 17 สัปดาห์ พร้อม Interactive Diagram และสูตรที่ทดสอบผลลัพธ์ได้ทันที</p>
+            <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="setVariant('B')">Open Studio →</button>
+              <button class="btn btn-secondary" onclick="setVariant('C')">Story Spine</button>
+            </div>
+          </section>
+
+          <section class="bento">
+            <div class="v-card span-7">
+              <span class="badge" style="margin-bottom:10px;">Data Modeling · Week 01 & 14</span>
+              ${renderStarSchemaSVG()}
+            </div>
+
+            <div class="v-card span-5" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <span class="badge" style="margin-bottom:10px;">Curriculum · 17 Weeks</span>
+                <h3 style="font-size:20px;margin-bottom:12px;">4 Core Tracks</h3>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                  <div class="v-subcard" style="cursor:pointer;" onclick="setVariant('C')"><strong>01–02</strong><div style="font-size:12.5px;color:var(--muted);">Data Warehouse</div></div>
+                  <div class="v-subcard" style="cursor:pointer;" onclick="setVariant('C')"><strong>03–05</strong><div style="font-size:12.5px;color:var(--muted);">Visualization</div></div>
+                  <div class="v-subcard" style="cursor:pointer;" onclick="setVariant('C')"><strong>07–11</strong><div style="font-size:12.5px;color:var(--muted);">Power Query</div></div>
+                  <div class="v-subcard" style="border-color:var(--accent);cursor:pointer;" onclick="setVariant('B')"><strong>13–16</strong><div style="font-size:12.5px;color:var(--accent);">DAX & Project</div></div>
+                </div>
+              </div>
+              <div style="font-size:12px;color:var(--gray);margin-top:14px;">Skipped: <code>06_present</code> · <code>12_exam</code> · <code>17_present</code></div>
+            </div>
+
+            <div class="v-card span-6">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:6px;">
+                <strong style="font-size:15px;">DAX Formula Switcher</strong>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  ${FORMULAS.map((x, i) => `<button class="pill-tab ${i===state.formulaIdx?'active':''}" onclick="state.formulaIdx=${i};render();">${x.name}</button>`).join('')}
+                </div>
+              </div>
+              <div class="code-box">${f.code}</div>
+              <p style="font-size:13.5px;color:var(--muted);margin:10px 0 0;">${f.note}</p>
+            </div>
+
+            <div class="v-card span-6">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <strong style="font-size:15px;">Edit Interaction (Week 04)</strong>
+                <button class="btn btn-sm btn-secondary" onclick="state.interactionMode=state.interactionMode==='filter'?'highlight':'filter';render();">
+                  ${state.interactionMode.toUpperCase()}
+                </button>
+              </div>
+              ${cats.map(c => {
+                const isAct = !sel || sel === c.name;
+                const w = state.interactionMode === 'filter' && sel && sel !== c.name ? 0 : c.share * 1.8;
+                return `
+                  <div style="margin:10px 0;cursor:pointer;opacity:${isAct ? 1 : 0.35}" onclick="state.selectedMonth=state.selectedMonth==='${c.name}'?null:'${c.name}';render();">
+                    <div style="display:flex;justify-content:space-between;font-size:13px;"><span>${c.name}</span><span>${state.interactionMode==='filter'&&sel&&sel!==c.name?'0k':c.val+'k'}</span></div>
+                    <div style="height:8px;background:var(--surface-raised);border:1px solid var(--border);border-radius:4px;overflow:hidden;margin-top:4px;">
+                      <div style="height:100%;width:${w}%;background:var(--accent);transition:width 200ms ease;"></div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    /* VARIANT B: 3-Zone Interactive Studio */
+    function renderVariantB() {
+      const f = FORMULAS[state.formulaIdx];
+      let stage = '';
+      if (state.studioMode === 'schema') stage = renderStarSchemaSVG();
+      else if (state.studioMode === 'chart') stage = renderComboChartSVG();
+      else {
+        const opts = [
+          'ใช้ Date[Date] จาก Date Table ที่เชื่อมความสัมพันธ์ 1:* กับ Fact Table',
+          'ใช้ FactSales[OrderDate] โดยตรงในสูตร TOTALYTD',
+          'ไม่ต้องเชื่อม Relationship ก็ใช้งาน SAMEPERIODLASTYEAR ได้'
+        ];
+        stage = `
+          <span class="badge badge-blue">Quick Check · Week 15</span>
+          <h3 style="font-size:22px;margin:10px 0 14px;">ข้อใดถูกต้องเมื่อใช้ Time Intelligence ใน DAX?</h3>
+          ${opts.map((o, i) => {
+            let cls = '';
+            if (state.quizPicked !== null) cls = i === 0 ? 'ok' : (i === state.quizPicked ? 'bad' : '');
+            return `<button class="quiz-opt ${cls}" onclick="state.quizPicked=${i};render();">${o}</button>`;
+          }).join('')}
+        `;
+      }
+
+      return `
+        <div class="vb-shell">
+          <aside class="vb-rail">
+            <div style="font-weight:700;font-size:15px;color:var(--fg);margin-bottom:8px;">▲</div>
+            <button class="rail-btn ${state.studioMode==='chart'?'active':''}" onclick="state.studioMode='chart';render();">📈<span>Chart</span></button>
+            <button class="rail-btn ${state.studioMode==='schema'?'active':''}" onclick="state.studioMode='schema';render();">🔗<span>Schema</span></button>
+            <button class="rail-btn ${state.studioMode==='quiz'?'active':''}" onclick="state.studioMode='quiz';render();">⚡<span>Quiz</span></button>
+            <div style="margin-top:auto;">
+              <button class="rail-btn" onclick="openSlide()">▶<span>Slide</span></button>
+            </div>
+          </aside>
+
+          <main class="vb-stage">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+              <div>
+                <span class="badge badge-blue"><span class="dot dot-blue"></span> Week 15 Studio</span>
+                <h2 style="font-size:28px;margin-top:6px;">Interactive Visual Stage</h2>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                ${FORMULAS.map((x, i) => `<button class="pill-tab ${i===state.formulaIdx?'active':''}" onclick="state.formulaIdx=${i};render();">${x.name}</button>`).join('')}
+              </div>
+            </div>
+            <div class="v-card">${stage}</div>
+          </main>
+
+          <aside class="vb-inspector">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:15px;">DAX Inspector</strong>
+              <span class="badge">Explicit</span>
+            </div>
+            <div class="code-box">${f.code}</div>
+            <p style="font-size:13.5px;color:var(--muted);margin:0;">${f.note}</p>
+            <table class="data-table">
+              <thead><tr><th>Month</th><th>TotalSale</th><th>YTD</th><th>LY</th></tr></thead>
+              <tbody>
+                <tr class="${state.selectedMonth==='Jan'?'hl':''}"><td>2024-Jan</td><td>100k</td><td>100k</td><td>90k</td></tr>
+                <tr class="${state.selectedMonth==='Feb'?'hl':''}"><td>2024-Feb</td><td>120k</td><td>220k</td><td>100k</td></tr>
+                <tr class="${state.selectedMonth==='Mar'?'hl':''}"><td>2024-Mar</td><td>80k</td><td>300k</td><td>85k</td></tr>
+              </tbody>
+            </table>
+            <div style="margin-top:auto;">
+              <button class="btn btn-sm btn-secondary" style="width:100%;" onclick="alert('Download: Time_Intelligence_Practice.xlsx')">⬇ Time_Intelligence_Practice.xlsx</button>
+            </div>
+          </aside>
+        </div>
+      `;
+    }
+
+    /* VARIANT C: Timeline Story Spine */
+    function renderVariantC() {
+      return `
+        ${renderVercelNav('Story Mode · 01 → 04 → 09 → 15 → 16')}
+        <main class="vc-spine">
+          <div class="story-node">
+            <div class="story-dot"></div>
+            <span class="badge badge-blue">1. Model Foundation</span>
+            <h2 style="font-size:26px;margin:8px 0;">เริ่มจาก Star Schema ที่เชื่อม 1:* ถูกต้อง</h2>
+            <p style="color:var(--muted);margin:0 0 14px;">ลองคลิกตัดการเชื่อม <code>DimProduct</code> เพื่อดูว่าทำไมค่าใน Matrix ถึงซ้ำเป็น Grand Total</p>
+            <div class="v-card">${renderStarSchemaSVG()}</div>
+          </div>
+
+          <div class="story-node">
+            <div class="story-dot"></div>
+            <span class="badge">2. Time Intelligence Formula</span>
+            <h2 style="font-size:26px;margin:8px 0 12px;">เลือกดูสูตรและผลลัพธ์ทีละตัว</h2>
+            <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
+              ${FORMULAS.map((x, i) => `<button class="pill-tab ${i===state.formulaIdx?'active':''}" onclick="state.formulaIdx=${i};render();">${x.name}</button>`).join('')}
+            </div>
+            <div class="v-card">
+              <div class="code-box">${FORMULAS[state.formulaIdx].code}</div>
+              <p style="font-size:14px;color:var(--muted);margin:10px 0 0;">${FORMULAS[state.formulaIdx].note}</p>
+            </div>
+          </div>
+
+          <div class="story-node" style="border-left-color:transparent;">
+            <div class="story-dot"></div>
+            <span class="badge badge-blue">3. Visual Output</span>
+            <h2 style="font-size:26px;margin:8px 0 14px;">ดูกราฟ Monthly Sales + YTD + Last Year</h2>
+            <div class="v-card">${renderComboChartSVG()}</div>
+          </div>
+        </main>
+      `;
+    }
+
+    function render() {
+      const vObj = VARIANTS.find(x => x.key === state.variant);
+      document.getElementById('protoLabel').textContent = `${vObj.key} (${vObj.name})`;
+      const app = document.getElementById('app');
+      if (state.variant === 'A') app.innerHTML = renderVariantA();
+      else if (state.variant === 'B') app.innerHTML = renderVariantB();
+      else app.innerHTML = renderVariantC();
+    }
+
+    window.addEventListener('keydown', (e) => {
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.isContentEditable) return;
+      const slideOpen = document.getElementById('slideOverlay').classList.contains('open');
+      if (slideOpen) {
+        if (e.key === 'Escape') closeSlide();
+        else if (e.key === 'ArrowRight') moveSlide(1);
+        else if (e.key === 'ArrowLeft') moveSlide(-1);
+        return;
+      }
+      if (e.key === 'ArrowRight') cycleVariant(1);
+      else if (e.key === 'ArrowLeft') cycleVariant(-1);
+    });
+
+    render();
+  </script>
+</body>
+</html>

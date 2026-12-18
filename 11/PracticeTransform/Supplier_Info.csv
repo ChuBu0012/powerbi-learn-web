@@ -1,0 +1,11 @@
+SupplierID,SupplierName,Region,ContactEmail,Phone
+S001,Alpha Co.,North,alpha@supply.com,02-345-6781
+S002,Beta Supply,South,beta@supply.com,02-345-6782
+S003,Delta Traders,East,delta@supply.com,02-345-6783
+S004,Eagle Ltd.,West,eagle@supply.com,02-345-6784
+S005,FutureLine,North,future@line.com,02-345-6785
+S006,GlobalMart,South,global@mart.com,02-345-6786
+S007,TradeWorks,East,trade@works.com,02-345-6787
+S008,PrimeSource,West,prime@source.com,02-345-6788
+S009,EverBright,North,ever@bright.com,02-345-6789
+S010,NovaLink,South,nova@link.com,02-345-6790
