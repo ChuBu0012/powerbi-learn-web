@@ -2,6 +2,10 @@
 .DS_Store
 *.log
 
+# Local symlinks / agent tooling
+.agents/
+designs
+
 # Node & Build outputs
 node_modules/
 learning-web/node_modules/
